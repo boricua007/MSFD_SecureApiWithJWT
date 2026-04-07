@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:5049
+
+### Test 1: Login with admin credentials
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### Test 2: Login with user credentials
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "user123"
+}
+
+### Test 3: Access secure endpoint without token (should return 401 Unauthorized)
+GET {{baseUrl}}/api/secure
+Accept: application/json
+
+### Test 4: Access secure endpoint with token (copy token from Test 1 response and paste below)
+GET {{baseUrl}}/api/secure
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Accept: application/json
+
+# Instructions for Test 4:
+# 1. Run Test 1 (Login)
+# 2. Copy the "token" value from the response
+# 3. Replace "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." with your actual token above
+
+###
+
+# ========== ROLE-BASED ACCESS TESTS ==========
+
+### Test 5: Access /values/admin with Admin token (should succeed - 200)
+GET {{baseUrl}}/values/admin
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwianRpIjoiOWZlMmYyYjctZGUzNS00ZTY4LTkxMTAtZjQxOWI2ODhjYjYyIiwiZXhwIjoxNzc1NjA3NjcyLCJpc3MiOiJTZWN1cmVBcGkiLCJhdWQiOiJTZWN1cmVBcGlVc2VycyJ9.SrzAl5CZPOaYXfivV_dI0bg4NSzMvHMkA0ESMIV-ogQ
+Accept: application/json
+
+### Test 6: Access /values/admin with User token (should fail - 403 Forbidden)
+GET {{baseUrl}}/values/admin
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsImp0aSI6ImE2MWYzMTIzLTM4YzEtNGExMi04NGY3LWNmMjgzZDhkMGY4NiIsImV4cCI6MTc3NTYwNzg1MSwiaXNzIjoiU2VjdXJlQXBpIiwiYXVkIjoiU2VjdXJlQXBpVXNlcnMifQ.HFbuINha08M_uwGv8qdow6ruJSLg2oWQZzFHOy0Wk1w
+Accept: application/json
+
+### Test 7: Access /values/user with User token (should succeed - 200)
+GET {{baseUrl}}/values/user
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsImp0aSI6ImE2MWYzMTIzLTM4YzEtNGExMi04NGY3LWNmMjgzZDhkMGY4NiIsImV4cCI6MTc3NTYwNzg1MSwiaXNzIjoiU2VjdXJlQXBpIiwiYXVkIjoiU2VjdXJlQXBpVXNlcnMifQ.HFbuINha08M_uwGv8qdow6ruJSLg2oWQZzFHOy0Wk1w
+Accept: application/json
+
+### Test 8: Access /values/user with Admin token (should fail - 403 Forbidden)
+GET {{baseUrl}}/values/user
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwianRpIjoiOWZlMmYyYjctZGUzNS00ZTY4LTkxMTAtZjQxOWI2ODhjYjYyIiwiZXhwIjoxNzc1NjA3NjcyLCJpc3MiOiJTZWN1cmVBcGkiLCJhdWQiOiJTZWN1cmVBcGlVc2VycyJ9.SrzAl5CZPOaYXfivV_dI0bg4NSzMvHMkA0ESMIV-ogQ
+Accept: application/json

@@ -1,0 +1,6 @@
+@MSFD_SecureApiWithJwt_HostAddress = http://localhost:5049
+
+GET {{MSFD_SecureApiWithJwt_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
