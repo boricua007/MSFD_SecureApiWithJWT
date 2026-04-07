@@ -17,3 +17,7 @@ appsettings.*.json
 
 ## Build output
 publish/
+
+## Logs
+*.log
+debug.log
